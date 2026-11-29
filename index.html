@@ -3,13 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Saltwake — Tales of the open sea</title>
+<meta name="robots" content="noindex">
+<title>Saltwake — Your treasure awaits</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 30' fill='none' stroke='%2316130e' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='13' cy='4.5' r='2.8'/%3E%3Cpath d='M13 7.5V28M7 12h12M2.5 19c.6 5.5 5.5 9 10.5 9s9.9-3.5 10.5-9'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Sorts+Mill+Goudy&family=Josefin+Sans:wght@600&family=Open+Sans:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Sorts+Mill+Goudy:ital@0;1&family=Josefin+Sans:wght@600&family=Open+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#e6e0cf;--ink:#201c15;--line:#16130e;--band:#d7d2c2;--band2:#dcd7c7}
+:root{--paper:#e6e0cf;--ink:#201c15;--line:#16130e;--band:#d7d2c2;--band2:#dcd7c7;--card:#ece7d8;--rust:#8a3220;--amber:#b5793a}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:var(--paper);overflow:hidden;color:var(--ink);-webkit-font-smoothing:antialiased}
 html.fine,html.fine *{cursor:none}
@@ -32,19 +33,42 @@ svg.w path{vector-effect:none}
 /* copy */
 .t1{left:150px;top:292px;width:640px;white-space:nowrap}
 .t1 .eb{font:400 27px/1 "Sorts Mill Goudy",serif;letter-spacing:.2em;text-transform:uppercase}
-h1,h2{font-family:"Goudy Bookletter 1911","Sorts Mill Goudy",serif;font-weight:400;text-transform:uppercase;letter-spacing:-.045em}
+h1,h3{font-family:"Goudy Bookletter 1911","Sorts Mill Goudy",serif;font-weight:400;text-transform:uppercase;letter-spacing:-.045em}
 h1{font-size:88px;line-height:.92;margin-top:26px}
-.pill{display:inline-block;position:relative;font:600 19px/1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.01em;
-  border:3px solid var(--line);border-radius:999px;background:#ece7d8;box-shadow:0 7px 0 -1px var(--paper),0 7px 0 2px var(--line);transition:transform .25s,box-shadow .25s}
+.pill{display:inline-block;position:relative;font:600 19px/1 "Josefin Sans",sans-serif;text-transform:uppercase;letter-spacing:.01em;color:var(--ink);
+  border:3px solid var(--line);border-radius:999px;background:var(--card);box-shadow:0 7px 0 -1px var(--paper),0 7px 0 2px var(--line);transition:transform .25s,box-shadow .25s;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .pill:hover{transform:translateY(3px);box-shadow:0 4px 0 -1px var(--paper),0 4px 0 2px var(--line)}
+button.pill{appearance:none;-webkit-appearance:none}
 .t1 .pill{margin-top:40px;padding:21px 62px 17px}
-.t2{left:1000px;top:462px;width:520px}
-h2{font-size:72px;line-height:.98}
-.t2 p{margin-top:22px;font:700 14.5px/1.72 "Open Sans",sans-serif;letter-spacing:.13em;text-transform:uppercase}
-.btnw{display:inline-block;position:relative;margin-top:30px}
-.t2 .pill{font-size:16px;padding:15px 38px 12px}
-.tick{position:absolute;top:-15px;width:22px;height:4px;border-radius:2px;background:var(--line)}
-.tick.a{left:-30px;transform:rotate(24deg)}.tick.b{left:-16px;top:-23px;width:13px;transform:rotate(58deg)}.tick.c{right:-30px;transform:rotate(-30deg)}
+
+/* hunt card (not scaled: real pixels so the riddle stays readable on a phone) */
+.card{position:absolute;z-index:22;right:5%;top:33%;width:min(450px,37vw);max-height:calc(67% - 40px);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;
+  padding:24px 30px 28px;background:var(--card);border:4px solid var(--line);border-radius:24px;
+  box-shadow:0 9px 0 -1px var(--paper),0 9px 0 3px var(--line);opacity:0;pointer-events:none;will-change:transform,opacity}
+.track{display:flex;gap:7px;align-items:center}
+.track i{width:11px;height:11px;border:2.5px solid var(--line);border-radius:50%}
+.track i.on{background:var(--line)}
+.track i.now{background:var(--amber)}
+.card .ck{margin-top:16px;font:400 13px/1 "Sorts Mill Goudy",serif;letter-spacing:.2em;text-transform:uppercase}
+.card h3{margin-top:10px;font-size:46px;line-height:.92}
+.verse{margin-top:16px;font:italic 400 18px/1.5 "Sorts Mill Goudy",serif}
+.verse span{display:block}
+.note{margin-top:16px;font:700 11px/1.65 "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.note:empty{display:none}
+.unlock{display:flex;gap:10px;margin-top:22px;align-items:center}
+.unlock input{flex:1;min-width:0;font:600 16px/1 "Josefin Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);
+  padding:14px 18px 11px;border:3px solid var(--line);border-radius:999px;background:var(--paper);outline:none;-webkit-appearance:none}
+.unlock input::placeholder{color:#8d8574;letter-spacing:.12em}
+.unlock input:focus{background:#f3efe4}
+.unlock .pill,.pill.sm{font-size:15px;padding:14px 22px 11px}
+.unlock .pill:disabled{opacity:.5}
+.err{min-height:1.3em;margin-top:12px;font:700 11px/1.4 "Open Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--rust)}
+.shake{animation:shake .45s}
+@keyframes shake{20%{translate:-9px 0}40%{translate:8px 0}60%{translate:-5px 0}80%{translate:3px 0}}
+.toll{margin-top:18px;display:flex;flex-wrap:wrap;gap:16px 12px;align-items:center}
+.toll img{width:100%;border:3px solid var(--line);border-radius:12px;display:none}
+.toll img.on{display:block}
+.card [hidden]{display:none!important}
 
 /* chrome */
 .logo{position:absolute;left:6.6%;top:58px;z-index:20;display:flex;align-items:center;gap:9px;font:400 30px/1 "Goudy Bookletter 1911",serif;letter-spacing:-.03em}
@@ -62,20 +86,23 @@ html.fine #cur,html.fine #ping{display:block}
 
 .portrait .t1{left:60px;top:190px;width:680px}
 .portrait #shade{opacity:.26}
-.portrait h1{font-size:98px}
+.portrait h1{font-size:80px}
 .portrait .t1 .eb{font-size:32px}
 .portrait .t1 .pill{font-size:26px;padding:27px 74px 22px}
-.portrait .t2{left:64px;top:1036px;width:680px}
-.portrait h2{font-size:96px}
-.portrait .t2 p{font-size:21px}
-.portrait .t2 .pill{font-size:24px;padding:22px 52px 18px}
+.portrait .card{left:12px;right:12px;width:auto;top:auto;bottom:12px;max-height:60%;padding:20px 20px 22px;border-radius:20px}
+.portrait .card h3{font-size:36px}
+.portrait .verse{font-size:16.5px;line-height:1.45;margin-top:12px}
+.portrait .card .ck{margin-top:13px}
+.portrait .note{font-size:10px;margin-top:12px}
+.portrait .unlock{margin-top:16px;gap:8px}
+.portrait .unlock input{padding:13px 14px 10px;letter-spacing:.1em}
+.portrait .unlock .pill{padding:13px 16px 10px}
 @media (max-width:760px){
   .frame,.frame::after{border-radius:22px}
   .frame{inset:8px}
   .logo{top:26px;font-size:22px}.logo svg{width:20px;height:23px}
   nav{top:30px;gap:16px}
   nav a{font-size:9.5px;letter-spacing:.1em}
-  nav a:nth-child(n+3){display:none}
 }
 </style>
 </head>
@@ -86,19 +113,17 @@ html.fine #cur,html.fine #ping{display:block}
     Saltwake
   </div>
   <nav>
-    <a href="#" data-go="0">Voyages<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2.8"/><path d="M13 7.5V28M7 12h12M2.5 19c.6 5.500 5.500 9 10.500 9s9.900-3.500 10.500-9"/></svg></a>
-    <a href="#" data-go="1">Crew<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2.8"/><path d="M13 7.5V28M7 12h12M2.5 19c.6 5.500 5.500 9 10.500 9s9.900-3.500 10.500-9"/></svg></a>
-    <a href="#">Charts<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2.8"/><path d="M13 7.5V28M7 12h12M2.5 19c.6 5.500 5.500 9 10.500 9s9.900-3.500 10.500-9"/></svg></a>
-    <a href="#">Contact<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2.8"/><path d="M13 7.5V28M7 12h12M2.5 19c.6 5.500 5.500 9 10.500 9s9.900-3.500 10.500-9"/></svg></a>
+    <a href="#" data-go="0">Open sea<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2.8"/><path d="M13 7.5V28M7 12h12M2.5 19c.6 5.500 5.500 9 10.500 9s9.900-3.500 10.500-9"/></svg></a>
+    <a href="#" data-go="1">The chart<svg viewBox="0 0 26 30" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="13" cy="4.5" r="2.8"/><path d="M13 7.5V28M7 12h12M2.5 19c.6 5.500 5.500 9 10.500 9s9.900-3.500 10.500-9"/></svg></a>
   </nav>
 
   <div id="scene">
     <div class="spr" id="cloudA"><svg viewBox="0 0 300 80" width="300" height="80"><path fill="#d3cebe" d="M0 79c14-3 26-3 38-10-4-16 10-30 30-26 6-22 42-34 62-16 16-12 42-6 50 14 10-2 18 2 22 8 24 22 66 26 98 30z"/></svg></div>
     <svg class="w" id="wBack"></svg>
     <div class="t1" id="t1">
-      <div class="eb">Port Royal</div>
-      <h1>Tales of<br>the open sea</h1>
-      <a href="#" class="pill" data-go="1">Set sail</a>
+      <div class="eb" id="t1eb">Ahoy, sailor</div>
+      <h1 id="t1h">Your treasure<br>awaits</h1>
+      <a href="#" class="pill" data-go="1" id="t1btn">Set sail</a>
     </div>
     <div class="spr" id="ship"></div>
     <svg class="w" id="wFront"></svg>
@@ -107,18 +132,33 @@ html.fine #cur,html.fine #ping{display:block}
     <div class="spr" id="chest"></div>
     <div class="spr" id="bushL"></div>
     <div class="spr" id="bushR"></div>
-    <div class="t2" id="t2">
-      <h2 id="h2">Rules of<br>the crew</h2>
-      <p id="p2">Every sailor signed the articles<br>before the anchor came up</p>
-      <span class="btnw" id="btn2"><i class="tick a"></i><i class="tick b"></i><i class="tick c"></i><a href="#" class="pill">Read more</a></span>
-    </div>
   </div>
+
+  <section class="card" id="card" aria-live="polite">
+    <div class="track" id="track"></div>
+    <div class="ck" id="cChart"></div>
+    <h3 id="cTitle"></h3>
+    <div class="verse" id="cVerse"></div>
+    <p class="note" id="cNote"></p>
+    <div class="toll" id="toll" hidden>
+      <img id="wanted" alt="Your WANTED poster">
+      <label class="pill sm" for="cam" id="camBtn">Take the photo</label>
+      <input type="file" id="cam" accept="image/*" capture="user" hidden>
+      <button type="button" class="pill sm" id="sendBtn" hidden>Send to the Captain</button>
+    </div>
+    <form class="unlock" id="form" autocomplete="off">
+      <input id="pw" name="pw" placeholder="Secret word" autocapitalize="characters" autocorrect="off" spellcheck="false" aria-label="Secret word">
+      <button class="pill" id="go">Unlock</button>
+    </form>
+    <p class="err" id="err"></p>
+  </section>
 
   <canvas id="shade" width="64" height="36"></canvas>
 </main>
 <div id="ping"></div>
 <div id="cur"></div>
 
+<script src="hunt.data.js"></script>
 <script>
 (() => {
 const P = 'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_';
@@ -148,7 +188,8 @@ const LAY = {
     w: 800, h: 1500,
     wave: {y0: 1300, y1: 430, gap0: 1, gap1: .7},
     ship: {x0: 420, w0: 620, x1: 640, w1: 150},
-    palm: {x: -150, y: -60, w: 560}, capt: {x: 20, y: 440, w: 600}, chest: {x: 560, y: 830, w: 190},
+    // island sits higher than the original so the riddle card fits underneath
+    palm: {x: -160, y: -190, w: 520}, capt: {x: 40, y: 190, w: 470}, chest: {x: 500, y: 490, w: 170},
     bushL: {x: -40, y: 1330, w: 520}, bushR: {x: 570, y: 1340, w: 260}
   }
 };
@@ -184,8 +225,7 @@ const tf = (x = 0, y = 0, r = 0, s = 1) => `translate(${x}px,${y}px) rotate(${r}
 const root = document.documentElement;
 const frame = $('frame'), scene = $('scene'), logo = $('logo');
 const wBack = $('wBack'), wFront = $('wFront');
-const ship = $('ship'), cloud = $('cloudA'), t1 = $('t1'), t2 = $('t2');
-const h2 = $('h2'), p2 = $('p2'), btn2 = $('btn2');
+const ship = $('ship'), cloud = $('cloudA'), t1 = $('t1'), card = $('card');
 const spr = {palm: $('palm'), capt: $('capt'), chest: $('chest'), bushL: $('bushL'), bushR: $('bushR')};
 
 // sprite crops from the sheets
@@ -215,8 +255,11 @@ const backPaths = makePaths(wBack, BACK);
 const frontPaths = makePaths(wFront, FRONT);
 
 // layout
-let W, H, portrait, L, S, DW, DH, DX, DY;
+let W, H, portrait, L, S, DW, DH, DX, DY, lastW = -1;
 function resize() {
+  // phone keyboard opening only changes the height: keep the layout still while typing
+  if (document.activeElement && document.activeElement.tagName === 'INPUT' && frame.clientWidth === lastW) return;
+  lastW = frame.clientWidth;
   W = frame.clientWidth; H = frame.clientHeight; portrait = H > W;
   L = portrait ? LAY.port : LAY.land;
   root.classList.toggle('portrait', portrait);
@@ -271,23 +314,191 @@ const t0 = performance.now();
 function go(to) {
   if (pTo === to) return;
   pFrom = p; pTo = to; pT0 = performance.now();
+  if (to === 0 && document.activeElement) document.activeElement.blur();
 }
 
+let landT = 0;
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (a && a.getAttribute('href') === '#') e.preventDefault();
   const g = e.target.closest('[data-go]');
-  if (g) go(+g.dataset.go);
+  if (g) { clearTimeout(landT); go(+g.dataset.go); }
 });
 let wheelLock = 0;
 addEventListener('wheel', e => {
+  if (e.target.closest && e.target.closest('.card')) return; // let the card scroll
   const now = performance.now();
   if (now < wheelLock) return;
   if (e.deltaY > 8) { go(1); wheelLock = now + 1200; }
   else if (e.deltaY < -8) { go(0); wheelLock = now + 1200; }
 }, {passive: true});
 
-// palm shade
+/* ---------------- the hunt ---------------- */
+const HUNT = window.HUNT;
+const ROM = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const STORE = 'saltwake-hunt-v1';
+const norm = s => s.toUpperCase().replace(/[^A-Z0-9]/g, '');
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const TOTAL = HUNT ? HUNT.locked.length + 1 : 1;
+const opened = HUNT ? [HUNT.open] : [];
+let stage = 0, pending = -1;
+if (/[?&]reset\b/.test(location.search)) localStorage.removeItem(STORE);
+let saved = {pw: []};
+try { saved = JSON.parse(localStorage.getItem(STORE)) || saved; } catch (e) {}
+
+async function unlockStage(i, word) {
+  // HUNT.locked[i] holds stage i+1, encrypted with the word found at stage i
+  const L = HUNT.locked[i];
+  if (!L || !crypto.subtle) return null;
+  try {
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(norm(word)), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({name: 'PBKDF2', salt: unb64(L.s), iterations: HUNT.iter, hash: 'SHA-256'}, base, {name: 'AES-GCM', length: 256}, false, ['decrypt']);
+    const buf = await crypto.subtle.decrypt({name: 'AES-GCM', iv: unb64(L.iv)}, key, unb64(L.d));
+    return JSON.parse(new TextDecoder().decode(buf));
+  } catch (e) { return null; }
+}
+
+const t1eb = $('t1eb'), t1h = $('t1h'), t1btn = $('t1btn');
+function setHero(i) {
+  if (i === 0) {
+    t1eb.textContent = 'Ahoy, sailor';
+    t1h.innerHTML = 'Your treasure<br>awaits';
+    t1btn.textContent = 'Set sail';
+    return;
+  }
+  const c = opened[i];
+  t1eb.textContent = c.kind === 'final' ? 'Land ho!' : `Next port · Chart ${ROM[i]}`;
+  t1h.textContent = '';
+  c.title.forEach((line, n) => { if (n) t1h.appendChild(document.createElement('br')); t1h.appendChild(document.createTextNode(line)); });
+  t1btn.textContent = c.kind === 'final' ? 'Claim it' : 'Make landfall';
+}
+
+const track = $('track'), cChart = $('cChart'), cTitle = $('cTitle'), cVerse = $('cVerse'), cNote = $('cNote');
+const form = $('form'), pw = $('pw'), goBtn = $('go'), err = $('err'), toll = $('toll');
+function showStage(i) {
+  stage = i;
+  const c = opened[i];
+  track.innerHTML = '';
+  for (let n = 0; n < TOTAL; n++) {
+    const d = document.createElement('i');
+    if (n < i) d.className = 'on'; else if (n === i) d.className = 'now';
+    track.appendChild(d);
+  }
+  cChart.textContent = c.kind === 'final' ? 'The treasure' : `Chart ${ROM[i]} of ${ROM[TOTAL - 2]}`;
+  cTitle.textContent = c.title.join(' ');
+  cVerse.innerHTML = '';
+  c.verse.forEach(line => { const s = document.createElement('span'); s.textContent = line; cVerse.appendChild(s); });
+  cNote.textContent = c.note || (c.kind === 'riddle' ? 'Found the scroll? Speak its secret word below.' : '');
+  toll.hidden = c.kind !== 'toll';
+  form.hidden = c.kind === 'final';
+  pw.value = ''; err.textContent = '';
+  card.scrollTop = 0;
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const word = norm(pw.value);
+  if (!word) return;
+  goBtn.disabled = true;
+  const next = await unlockStage(stage, word);
+  goBtn.disabled = false;
+  if (!next) {
+    err.textContent = "That's not the word, sailor. Try again.";
+    card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+    return;
+  }
+  saved.pw[stage] = word;
+  saved.pw.length = stage + 1;
+  try { localStorage.setItem(STORE, JSON.stringify(saved)); } catch (e) {}
+  opened[stage + 1] = next;
+  err.textContent = '';
+  pending = stage + 1;          // swapped in while the card is hidden at sea
+  setHero(stage + 1);
+  go(0);
+  clearTimeout(landT);
+  landT = setTimeout(() => go(1), reduced ? 2500 : 4200);
+});
+
+async function restore() {
+  if (!HUNT) {
+    cTitle.textContent = 'The chart is missing';
+    cVerse.textContent = 'hunt.data.js did not load.';
+    form.hidden = true;
+    return;
+  }
+  for (let i = 0; i < saved.pw.length; i++) {
+    const c = await unlockStage(i, saved.pw[i]);
+    if (!c) { saved.pw.length = i; break; }
+    opened[i + 1] = c;
+  }
+  showStage(opened.length - 1);
+  setHero(opened.length - 1);
+}
+
+/* the bunny toll: camera -> WANTED poster -> share to the Captain */
+const cam = $('cam'), wantedImg = $('wanted'), sendBtn = $('sendBtn'), camBtn = $('camBtn');
+let wantedFile = null;
+cam.addEventListener('change', async () => {
+  const f = cam.files && cam.files[0];
+  if (!f) return;
+  const url = URL.createObjectURL(f);
+  const img = new Image();
+  img.src = url;
+  try { await img.decode(); } catch (e) { err.textContent = "Couldn't read that photo. Try again."; return; }
+  await Promise.all([
+    document.fonts.load('400 190px "Goudy Bookletter 1911"'),
+    document.fonts.load('400 48px "Sorts Mill Goudy"'),
+    document.fonts.load('italic 400 48px "Sorts Mill Goudy"'),
+    document.fonts.load('700 34px "Open Sans"')
+  ]).catch(() => {});
+  const cv = document.createElement('canvas');
+  const CW = 1080, CH = 1350;
+  cv.width = CW; cv.height = CH;
+  const x = cv.getContext('2d');
+  x.fillStyle = '#e6e0cf'; x.fillRect(0, 0, CW, CH);
+  x.strokeStyle = '#16130e'; x.lineWidth = 14;
+  if (x.roundRect) { x.beginPath(); x.roundRect(40, 40, CW - 80, CH - 80, 44); x.stroke(); } else x.strokeRect(40, 40, CW - 80, CH - 80);
+  x.fillStyle = '#16130e'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.font = '400 200px "Goudy Bookletter 1911", serif';
+  x.fillText('WANTED', CW / 2, 255);
+  x.font = 'italic 400 46px "Sorts Mill Goudy", serif';
+  x.fillText('by the Captain of the Saltwake', CW / 2, 330);
+  // photo, cover-fit
+  const bx = 110, by = 380, bw = CW - 220, bh = 690;
+  const s = Math.max(bw / img.naturalWidth, bh / img.naturalHeight);
+  const sw = bw / s, sh = bh / s;
+  x.save(); x.beginPath(); x.rect(bx, by, bw, bh); x.clip();
+  x.drawImage(img, (img.naturalWidth - sw) / 2, (img.naturalHeight - sh) / 2, sw, sh, bx, by, bw, bh);
+  x.restore();
+  x.lineWidth = 8; x.strokeRect(bx, by, bw, bh);
+  x.font = '700 34px "Open Sans", sans-serif';
+  x.fillText("FOR STEALING THE CAPTAIN'S HEART", CW / 2, 1150);
+  x.font = '400 50px "Sorts Mill Goudy", serif';
+  x.fillText('Reward: one Christmas treasure', CW / 2, 1232);
+  URL.revokeObjectURL(url);
+  cv.toBlob(b => {
+    if (!b) return;
+    wantedFile = new File([b], 'wanted.jpg', {type: 'image/jpeg'});
+    wantedImg.src = URL.createObjectURL(b);
+    wantedImg.classList.add('on');
+    sendBtn.hidden = false;
+    camBtn.textContent = 'Retake';
+  }, 'image/jpeg', .9);
+});
+sendBtn.addEventListener('click', async () => {
+  if (!wantedFile) return;
+  const data = {files: [wantedFile], title: 'Toll paid', text: 'Toll paid, Captain 🐰'};
+  if (navigator.canShare && navigator.canShare({files: [wantedFile]})) {
+    try { await navigator.share(data); } catch (e) {}
+  } else {
+    const a = document.createElement('a');
+    a.href = wantedImg.src; a.download = 'wanted.jpg';
+    document.body.appendChild(a); a.click(); a.remove();
+    err.textContent = 'Saved the poster. Send it to your Captain.';
+  }
+});
+
+/* ---------------- palm shade ---------------- */
 const shade = $('shade');
 (() => {
   const c = shade.getContext('2d');
@@ -305,7 +516,7 @@ const shade = $('shade');
   }
 })();
 
-// cursor
+/* ---------------- cursor ---------------- */
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cur = $('cur'), ping = $('ping');
 let mx = -100, my = -100, cx = -100, cy = -100, cs = 1, pressed = false, overLink = false, seen = false;
@@ -315,7 +526,7 @@ if (fine) {
   addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY;
     if (!seen) { cx = mx; cy = my; seen = true; }
-    overLink = !!(e.target.closest && e.target.closest('a'));
+    overLink = !!(e.target.closest && e.target.closest('a,button,label,input'));
   });
   addEventListener('pointerdown', e => {
     pressed = true; px = e.clientX; py = e.clientY; pingT = performance.now();
@@ -357,9 +568,8 @@ function render(now) {
   t1.style.pointerEvents = p > .1 ? 'none' : '';
   logo.style.opacity = 1 - seg(p, .12, .3);
 
-  // island
+  // island (extra DX keeps it fully hidden in the side margin on wide screens)
   const e = io(seg(p, .04, .92));
-  // extra DX keeps the island fully hidden in the side margin on wide screens
   spr.palm.style.transform = tf(mix(-L.palm.w - 80 - DX, 0, e), mix(-170, 0, e), Math.sin(t * .8) * .7);
   spr.capt.style.transform = tf(mix(-L.capt.w - 160 - DX, 0, e), 0, Math.sin(t * 1.1) * .5 * p);
   spr.chest.style.transform = tf(mix(-L.chest.w - 720 - DX, 0, e), mix(120, 0, e));
@@ -369,17 +579,12 @@ function render(now) {
   spr.bushL.style.transform = tf(0, mix(340, 0, b));
   spr.bushR.style.transform = tf(0, mix(300, 0, b));
 
-  // second copy
-  const hk = seg(p, .42, .82);
-  h2.style.opacity = hk * hk;
-  h2.style.transform = tf(0, mix(70, 0, out(hk)));
-  const pk = seg(p, .76, .92);
-  p2.style.opacity = pk;
-  p2.style.transform = tf(0, mix(16, 0, pk));
-  const bk = seg(p, .86, 1);
-  btn2.style.opacity = bk;
-  btn2.style.transform = tf(0, 0, 0, mix(.7, 1, back(bk)));
-  t2.style.pointerEvents = p > .9 ? '' : 'none';
+  // hunt card rises in as the island lands; the next chart is swapped in while it's hidden
+  if (pending >= 0 && p < .55) { showStage(pending); pending = -1; }
+  const ck = seg(p, .6, .92);
+  card.style.opacity = ck;
+  card.style.transform = `translateY(${mix(40, 0, out(ck))}px) scale(${mix(.96, 1, back(ck))})`;
+  card.style.pointerEvents = p > .9 ? 'auto' : 'none';
 
   // shade drift
   shade.style.transform = `translate(${Math.sin(t * .35) * 2.2}%,${Math.cos(t * .27) * 1.6}%) rotate(${Math.sin(t * .22) * .8}deg)`;
@@ -401,6 +606,7 @@ function render(now) {
 
 resize();
 addEventListener('resize', resize);
+restore();
 (function loop(n) { render(n); requestAnimationFrame(loop); })(t0);
 })();
 </script>

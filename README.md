@@ -1,21 +1,19 @@
 # Saltwake
 
-An illustrated pirate-voyage landing hero: a galleon riding hand-drawn line-art waves, and one click (or scroll) that sails it away to the horizon while a palm island and captain slide in.
+An illustrated pirate voyage: a galleon on hand-drawn waves, a palm island, and a chart of locked ports. Each port opens only with the secret word found at the one before.
 
-Single file, plain HTML/CSS/JS — no build step. GitHub Pages can serve it straight from the repo root.
+Plain HTML/CSS/JS, served by GitHub Pages straight from the repo root.
 
-## Run locally
+## For the Captain (setup)
 
-Open `index.html` in a browser, or serve the folder:
+- The riddles and passwords live in `hunt.secret.json`. It's **gitignored** and never goes to GitHub.
+- After editing it, rebuild the locked chart:
 
-```
-npx serve .
-```
+  ```
+  node build-hunt.mjs
+  ```
 
-If your computer has "reduce motion" turned on, the waves stay still. Add `?motion=full` to the URL to see the animation anyway.
-
-## Deploy to GitHub Pages
-
-1. Push this folder to a GitHub repo.
-2. On GitHub: **Settings → Pages → Build and deployment → Deploy from a branch**, pick `main` and `/ (root)`, save.
-3. The site appears at `https://<your-username>.github.io/<repo-name>/` after a minute or two.
+  This writes `hunt.data.js` (encrypted, safe to publish) and `scrolls-print.html` (private printable scrolls, gitignored).
+- Test locally with `npx serve .`, then open `http://localhost:3000/?reset` to start from the beginning.
+- `?reset` on the live site also clears saved progress on that device.
+- `?motion=reduce` freezes the waves.
