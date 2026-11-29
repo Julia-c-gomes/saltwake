@@ -1,4 +1,4 @@
-# Saltwake
+# Yo Ho Ahoy
 
 An illustrated pirate voyage: a galleon on hand-drawn waves, a palm island, and a chart of locked ports. Each port opens only with the secret word found at the one before.
 

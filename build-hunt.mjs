@@ -37,7 +37,7 @@ const cards = passwords.map((p, i) => `
     <div class="scroll"><div class="n">Scroll ${ROM[i]}</div><div class="w">${esc(norm(p.word))}</div><div class="s">speak this word to the chart</div></div>
     <div class="hide">${i + 1}. ${esc(p.hideWith)}</div>
   </div>`).join('');
-writeFileSync(new URL('./scrolls-print.html', import.meta.url), `<!doctype html><meta charset="utf-8"><title>Saltwake scrolls (PRIVATE)</title>
+writeFileSync(new URL('./scrolls-print.html', import.meta.url), `<!doctype html><meta charset="utf-8"><title>Yo Ho Ahoy scrolls (PRIVATE)</title>
 <link href="https://fonts.googleapis.com/css2?family=Goudy+Bookletter+1911&family=Sorts+Mill+Goudy&family=Open+Sans:wght@700&display=swap" rel="stylesheet">
 <style>
 body{margin:24px;font-family:"Open Sans",sans-serif;color:#201c15}
@@ -51,7 +51,7 @@ p{font-size:12px;margin:0 0 18px}
 .s{font:400 13px "Sorts Mill Goudy",serif;font-style:italic}
 .hide{font-size:10.5px;margin-top:6px;color:#555}
 </style>
-<h1>Saltwake scrolls</h1>
+<h1>Yo Ho Ahoy scrolls</h1>
 <p>Private, for the Captain only. Print, cut along the dashed lines, roll up and tie with string. The small grey line under each tells you where it goes; don't include it. Scroll VII is the word you text him after he sends the bunny photo, so you don't need to print it.</p>
 <div class="grid">${cards}</div>`);
 
