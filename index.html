@@ -18,7 +18,6 @@ a{color:inherit;text-decoration:none}
 
 .frame{position:fixed;inset:14px;border-radius:34px;overflow:hidden;background:var(--paper);isolation:isolate}
 .frame::after{content:"";position:absolute;inset:0;border:6px solid var(--line);border-radius:34px;pointer-events:none;z-index:30}
-#shade{position:absolute;left:-12%;top:-12%;width:124%;height:124%;mix-blend-mode:multiply;opacity:.4;pointer-events:none;z-index:25;will-change:transform}
 
 #scene{position:absolute;left:0;top:0;transform-origin:0 0}
 #scene>*{position:absolute}
@@ -85,7 +84,6 @@ html.fine #cur,html.fine #ping{display:block}
 #ping{width:var(--ring,40px);height:var(--ring,40px);margin:calc(var(--ring,40px)/-2);border:1.5px solid var(--line);opacity:0}
 
 .portrait .t1{left:60px;top:190px;width:680px}
-.portrait #shade{opacity:.26}
 .portrait h1{font-size:80px}
 .portrait .t1 .eb{font-size:32px}
 .portrait .t1 .pill{font-size:26px;padding:27px 74px 22px}
@@ -153,7 +151,6 @@ html.fine #cur,html.fine #ping{display:block}
     <p class="err" id="err"></p>
   </section>
 
-  <canvas id="shade" width="64" height="36"></canvas>
 </main>
 <div id="ping"></div>
 <div id="cur"></div>
@@ -498,24 +495,6 @@ sendBtn.addEventListener('click', async () => {
   }
 });
 
-/* ---------------- palm shade ---------------- */
-const shade = $('shade');
-(() => {
-  const c = shade.getContext('2d');
-  c.scale(.5, .5);
-  c.fillStyle = '#fff';
-  c.fillRect(0, 0, 128, 72);
-  c.strokeStyle = 'rgba(120,114,96,.9)';
-  c.lineCap = 'round';
-  for (const [x0, y0, x1, y1, lw] of [[-10,26,38,-8,8],[-8,46,58,-2,5],[-10,62,74,6,4],[14,78,96,16,4],[40,82,118,22,3],[78,80,140,34,5],[-12,74,22,56,6]]) {
-    c.lineWidth = lw;
-    c.beginPath();
-    c.moveTo(x0, y0);
-    c.quadraticCurveTo((x0 + x1) / 2 + 6, (y0 + y1) / 2 + 8, x1, y1);
-    c.stroke();
-  }
-})();
-
 /* ---------------- cursor ---------------- */
 const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
 const cur = $('cur'), ping = $('ping');
@@ -586,8 +565,6 @@ function render(now) {
   card.style.transform = `translateY(${mix(40, 0, out(ck))}px) scale(${mix(.96, 1, back(ck))})`;
   card.style.pointerEvents = p > .9 ? 'auto' : 'none';
 
-  // shade drift
-  shade.style.transform = `translate(${Math.sin(t * .35) * 2.2}%,${Math.cos(t * .27) * 1.6}%) rotate(${Math.sin(t * .22) * .8}deg)`;
 
   // cursor
   if (fine) {
