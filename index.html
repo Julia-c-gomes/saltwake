@@ -168,8 +168,8 @@ const FRONT = [
   {dy: 158, a: 20, k: 1.6, v: 1.1, ph: 3.8}
 ];
 
-// ?motion=full forces animation even when the OS asks for reduced motion (handy for testing)
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches && !/[?&]motion=full\b/.test(location.search);
+// always animated; add ?motion=reduce to the URL to freeze the waves and make the transition instant
+const reduced = /[?&]motion=reduce\b/.test(location.search);
 
 // helpers
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
